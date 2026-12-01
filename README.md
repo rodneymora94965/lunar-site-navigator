@@ -8,6 +8,8 @@
 
 **Explainer video / Video explicativo:** [English voice, 3:28](videos/lsn_explicativo_en.mp4) · [voz en español, 3:38](videos/lsn_explicativo_es.mp4). Subtitles in English and Spanish; 3D scenes are illustrative and AI-assisted.
 
+**Site analysis for your mission / Análisis para su misión:** need Sun, Earth visibility and the best arrival date for your own site and dates? See [solariscore.com.co/en/lunar-analysis](https://solariscore.com.co/en/lunar-analysis) · [en español](https://solariscore.com.co/analisis-lunar).
+
 ## English
 
 A single-file web tool for comparing landing sites and dates near the lunar south pole: when there is Sun for power and when there is line of sight to Earth, using precomputed ephemerides and terrain horizons.
@@ -96,7 +98,7 @@ Nine points, outside the ranking and in a separate group. Each is one site publi
 - The model tends to give more light than the images: it marks more lit points in all 5 frames (7,881 against 5,135 in total, with 2,797 false positives and 51 false negatives). The cause is not established; the image threshold may also leave dim terrain as shadow.
 - The first frame (2009-10-22) stays below 0.5 on its own (MCC +0.474). The criterion applied to the mean, and it was not changed.
 - LROC and PGDA averages measure how much light, not when: that comparison barely changes when azimuths are mirrored.
-- Line of sight is not communication: no ground stations, antenna or link model.
+- The app's line of sight is not communication: the app has no ground stations, antenna or link model. A separate design-level calculator lives in the repository (see below); it is not part of the app.
 - Sun percentages treat the Sun as a point. Counting the limb adds about 6 points at site 14.
 - The 5 m observer is an assumption. At site 14, Sun visibility is about 42 % at 2 m, 49 % at 5 m and 57 % at 10 m.
 - A point is not a site: at site 14, moving ±100 m gives 33–58 % Sun. Heat maps use a 3-hour step.
@@ -106,6 +108,14 @@ Nine points, outside the ranking and in a separate group. Each is one site publi
 - For IM-2, adding terrain beyond 304 km changed no figure: nearby terrain stays at least 2.3° above it. This is not a new validation of IM-2, since the PGDA maps stop at 85°S.
 - The power model excludes temperature, dust, batteries and wiring. It is not a mission design.
 - Use it to compare sites, not to certify them.
+
+### Direct-to-Earth link calculator (outside the app)
+
+`src/enlace.py` is a standard link budget (free-space loss, received power, noise, Pt/No, Eb/No, margin and maximum data rate). `src/dsn.py` gives the Moon's elevation and distance from the three Deep Space Network complexes (Goldstone, Madrid, Canberra) with astropy's built-in ephemeris. They are used for the site reports offered at [solariscore.com.co/en/lunar-analysis](https://solariscore.com.co/en/lunar-analysis); the app itself does not use them.
+
+- **Validated:** `tests/test_enlace.py` reproduces the X-band lander design table of JPL TDA Progress Report 42-127D (1996, appendix A) line by line, within 0.01 dB. For the orbiter table, power and noise match within 0.02 dB; 0.10 dB between Pt/No and Eb/No could not be attributed from the extracted table and is accepted and documented, not tuned away. `tests/test_dsn.py` compares the Moon seen from Goldstone on 7–8 August 2030 with JPL Horizons: under 0.001° in elevation and under 2 km in distance.
+- **Limits:** it is a design calculation, not an operations one. It does not model real DSN scheduling, diffraction at the terrain edge or a site-specific ground-bounce (multipath) model; multipath is given as a range. Link figures depend on stated assumptions (band, power, antennas, noise, coding).
+- Needs `astropy` (in `requirements.txt`).
 
 ### AI use and illustrative renders
 
@@ -214,7 +224,7 @@ Nueve puntos, fuera del ranking y en un grupo aparte. Cada uno es un sitio publi
 - El modelo tiende a dar más luz que la imagen: marca más puntos con luz en los 5 fotogramas (7881 frente a 5135 en total, con 2797 falsos positivos y 51 falsos negativos). La causa no está demostrada; el umbral de la imagen también puede dejar terreno tenue como sombra.
 - El primer fotograma (2009-10-22) queda por debajo de 0,5 por sí solo (MCC +0,474). El criterio era el promedio y no se cambió.
 - Los promedios de LROC y PGDA miden cuánta luz hay, no cuándo llega: esa comparación casi no cambia al invertir los azimuts.
-- Línea de vista no es comunicación: no hay estaciones en Tierra, antena ni modelo de enlace.
+- La línea de vista de la app no es comunicación: la app no tiene estaciones en Tierra, antena ni modelo de enlace. Hay una calculadora aparte, de diseño, en el repositorio (ver abajo); no forma parte de la app.
 - Los porcentajes de Sol lo tratan como un punto. Contar su borde suma unos 6 puntos en el sitio 14.
 - El observador a 5 m es un supuesto. En el sitio 14, el Sol visible es de unos 42 % a 2 m, 49 % a 5 m y 57 % a 10 m.
 - Un punto no es un sitio: en el sitio 14, mover ±100 m da 33–58 % de Sol. Los mapas de calor usan paso de 3 h.
@@ -224,6 +234,14 @@ Nueve puntos, fuera del ranking y en un grupo aparte. Cada uno es un sitio publi
 - En IM-2, agregar terreno más allá de 304 km no cambió ninguna cifra: el terreno cercano queda al menos 2,3° por encima. No es una validación nueva de IM-2, porque los mapas de PGDA llegan hasta 85°S.
 - El modelo de potencia excluye temperatura, polvo, baterías y cableado. No es un diseño de misión.
 - Sirve para comparar sitios, no para certificarlos.
+
+### Calculadora de enlace directo a la Tierra (fuera de la app)
+
+`src/enlace.py` es un cálculo de enlace estándar (pérdida en el espacio, potencia recibida, ruido, Pt/No, Eb/No, margen y tasa máxima de datos). `src/dsn.py` da la elevación y la distancia de la Luna desde los tres complejos de la Red de Espacio Profundo (Goldstone, Madrid, Canberra) con la efeméride integrada de astropy. Se usan en los informes de sitio que se ofrecen en [solariscore.com.co/analisis-lunar](https://solariscore.com.co/analisis-lunar); la app no los usa.
+
+- **Validado:** `tests/test_enlace.py` reproduce línea por línea la tabla de diseño de un aterrizador en banda X del TDA Progress Report 42-127D de JPL (1996, apéndice A), con diferencia de 0,01 dB o menos. En la tabla del orbitador, potencia y ruido coinciden en 0,02 dB; quedan 0,10 dB entre Pt/No y Eb/No que la tabla extraída no permite atribuir, y se aceptan y documentan, sin ajustar nada para cerrarlos. `tests/test_dsn.py` compara la Luna vista desde Goldstone el 7 y 8 de agosto de 2030 con JPL Horizons: menos de 0,001° en elevación y menos de 2 km en distancia.
+- **Límites:** es un cálculo de diseño, no de operación. No modela la asignación real de horas de la DSN, la difracción en el borde del terreno ni un modelo de rebote en el suelo propio del sitio; el rebote se da como rango. Las cifras dependen de supuestos declarados (banda, potencia, antenas, ruido, codificación).
+- Necesita `astropy` (está en `requirements.txt`).
 
 ### Uso de IA y renders ilustrativos
 
