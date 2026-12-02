@@ -1,7 +1,8 @@
 """Regresion del motor para cualquier coordenada (src/motor_sitio.py) contra lo publicado en la app.
 
 Para cada sitio de data/data.json recalcula el horizonte y las cifras de 19 anios con el motor nuevo
-y exige que coincidan con data.json y auditoria/resultados_sitios.csv. Necesita los mapas y kernels
+y exige que coincidan con data.json y auditoria/resultados_sitios.csv. Usa solo los mapas
+de 5 m de la app (Site04): los mapas de 5 m nuevos cambian, a proposito, algunas cifras. Necesita los mapas y kernels
 (LUNAR_SOURCE_DIR); si no estan, la prueba se salta.
 """
 import base64, csv, json, os, sys
@@ -34,7 +35,7 @@ def test_mismo_horizonte_y_cifras_que_la_app(sid):
     datos = m.archivos_terreno()
     if necesita_120(s) and datos[2] is None:
         pytest.skip("necesita el mapa de 120 m")
-    r, (azs, H) = m.analizar(lat=s["lat"], lon=s["lon"], x=s["x"], y=s["y"])
+    r, (azs, H) = m.analizar(lat=s["lat"], lon=s["lon"], x=s["x"], y=s["y"], usar_finos="app")
     Happ = np.frombuffer(base64.b64decode(s["hz"]), dtype="<i2") / 100.0
     assert np.abs(H - Happ).max() <= 0.006, f"horizonte difiere hasta {np.abs(H - Happ).max():.3f} grados"
     ref = RES[sid]

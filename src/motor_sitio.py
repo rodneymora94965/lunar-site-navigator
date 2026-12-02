@@ -31,6 +31,7 @@ HOBS = 5.0
 KERNELS = ["naif0012.tls", "de440s.bsp", "pck00011.tpc", "moon_de440_250416.tf", "moon_pa_de440_200625.bpc"]
 RADIO_RAYOS = 215000.0  # mismo radio de lectura que precalc.terrain()
 OFFS = np.arange(-100, 101, 25.0)
+APP_FINOS = ("Site04_surf.tif",)  # mapas de 5 m de la app publicada (data.json)
 
 
 # ------------------------------------------------------------------ terreno
@@ -106,7 +107,13 @@ def archivos_terreno(datos=None):
 
 def cargar_terreno(x, y, radius=RADIO_RAYOS, datos=None, usar_finos=True):
     finos, ancho, lejano = archivos_terreno(datos)
-    F = [_ventana(p, (x, y), radius) for p in finos] if usar_finos else []
+    if usar_finos is False:
+        finos = []
+    elif usar_finos == "app":  # solo los mapas que usa la app publicada (para comparar cifras)
+        finos = [p for p in finos if p.name in APP_FINOS]
+    elif not isinstance(usar_finos, bool):  # lista de nombres de archivo
+        finos = [p for p in finos if p.name in set(usar_finos)]
+    F = [_ventana(p, (x, y), radius) for p in finos]
     A = _ventana(ancho, (x, y), radius)
     ext = _extension(ancho)
     L = None
@@ -185,11 +192,12 @@ def main():
     p.add_argument("--x", type=float); p.add_argument("--y", type=float)
     p.add_argument("--sensibilidad", action="store_true", help="rangos al mover el punto +-100 m (mas lento)")
     p.add_argument("--sin-finos", action="store_true", help="ignorar los mapas de 5 m (para comparar)")
+    p.add_argument("--como-app", action="store_true", help="usar solo los mapas de 5 m de la app publicada (Site04)")
     p.add_argument("--json", help="guardar el resultado completo en este archivo")
     a = p.parse_args()
     if (a.lat is None or a.lon is None) and (a.x is None or a.y is None):
         p.error("da --lat y --lon, o --x y --y")
-    r, _ = analizar(a.lat, a.lon, a.x, a.y, sensibilidad=a.sensibilidad, usar_finos=not a.sin_finos)
+    r, _ = analizar(a.lat, a.lon, a.x, a.y, sensibilidad=a.sensibilidad, usar_finos=(False if a.sin_finos else "app" if a.como_app else True))
     if a.json:
         Path(a.json).write_text(json.dumps(r, indent=1), encoding="utf-8")
     s = r["anios_19"]
