@@ -1,5 +1,7 @@
 # Lunar Site Navigator
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24791254.svg)](https://doi.org/10.5281/zenodo.24791254)
+
 ![Illustrative lunar south-pole scene](renders/luna_portada_v5_sitio456.png)
 
 *Illustrative render of site 456, AI-assisted. The lander, rocks, stars and Earth's continents are invented.*
@@ -259,3 +261,9 @@ bash scripts/make_all.sh    # regenera todo (requiere datos externos: scripts/ob
 ### Licencia y créditos
 
 Licencia MIT. Consulta [LICENSE](LICENSE). Créditos: **Solaris Core, Roney Rigg Mora**. Fuentes: `docs/SOURCES.md`.
+
+## How to cite / Cómo citar
+
+Rigg Mora, R. (2026). *Lunar Site Navigator* (v1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24791254
+
+GitHub also offers "Cite this repository" (from `CITATION.cff`).
