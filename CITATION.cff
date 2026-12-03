@@ -6,6 +6,7 @@ authors:
   - family-names: "Rigg Mora"
     given-names: "Roney"
     affiliation: "Solaris Core, Cartago, Costa Rica"
+    orcid: "https://orcid.org/0009-0009-4912-3435"
 license: MIT
 repository-code: "https://github.com/rodneymora94965/lunar-site-navigator"
 url: "https://lunar-site-navigator.rodneymora94965.workers.dev"
