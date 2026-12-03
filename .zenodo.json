@@ -1,0 +1,10 @@
+{
+  "title": "Lunar Site Navigator",
+  "upload_type": "software",
+  "description": "Open tool that predicts, hour by hour, when a point near the lunar south pole sees the Sun and the Earth, using SPICE ephemerides and LOLA terrain horizons traced to 200 km, with validation against JPL Horizons, LROC and PGDA maps, Barker et al. (2021) and Gläser et al. (2018). Includes a direct-to-Earth link budget validated against a JPL design table. Independent project, not affiliated with or endorsed by NASA.",
+  "creators": [
+    {"name": "Rigg Mora, Roney", "affiliation": "Solaris Core, Cartago, Costa Rica"}
+  ],
+  "license": "MIT",
+  "keywords": ["Moon", "lunar south pole", "illumination", "Earth visibility", "landing sites", "LOLA", "SPICE"]
+}

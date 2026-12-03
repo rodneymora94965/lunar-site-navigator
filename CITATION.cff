@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Lunar Site Navigator"
+abstract: "Open tool that predicts, hour by hour, when a point near the lunar south pole sees the Sun and the Earth, using SPICE ephemerides and LOLA terrain horizons, with validation against published maps and studies."
+authors:
+  - family-names: "Rigg Mora"
+    given-names: "Roney"
+    affiliation: "Solaris Core, Cartago, Costa Rica"
+license: MIT
+repository-code: "https://github.com/rodneymora94965/lunar-site-navigator"
+url: "https://lunar-site-navigator.rodneymora94965.workers.dev"
+version: "1.0.0"
+date-released: "2026-12-03"
+keywords:
+  - Moon
+  - lunar south pole
+  - illumination
+  - Earth visibility
+  - landing sites
+  - LOLA
+  - SPICE
