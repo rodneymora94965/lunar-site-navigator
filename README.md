@@ -59,7 +59,7 @@ This criterion is our own judgment, set after seeing the data. It is not a NASA 
 
 ### Validation
 
-Full summary: `auditoria/validacion/RESUMEN_VALIDACION.md`.
+Full summary: `auditoria/validacion/RESUMEN_VALIDACION.md`. Verification and validation report organized by NASA-STD-7009B credibility factors (self-assessment, not yet independently reviewed; in Spanish for now): [`docs/VERIFICACION_VALIDACION.md`](docs/VERIFICACION_VALIDACION.md) ([PDF](docs/verificacion_validacion_lsn.pdf)).
 
 - **Validated:** Sun and Earth positions against JPL Horizons at 20 dates and 3 sites (maximum elevation difference 0.00003°). The horizon code matches synthetic analytic cases. The browser JavaScript matches Python and Horizons.
 - **Validated for amount of light:** Sun visibility against the LROC WAC IMG product (`WAC_POLE_ILL_PCT_SOUTH_100M`, February 2010 to February 2011, 100 m/pixel, conservative illumination threshold), with the app's configuration and no calibration factor. 121 Site04 cells: bias −0.3 points, MAE 1.3, r 0.985, slope 1.00.
@@ -185,7 +185,7 @@ Este criterio es un juicio nuestro, fijado después de ver los datos. No es un r
 
 ### Validación
 
-Resumen completo: `auditoria/validacion/RESUMEN_VALIDACION.md`.
+Resumen completo: `auditoria/validacion/RESUMEN_VALIDACION.md`. Informe de verificación y validación ordenado según NASA-STD-7009B (autoevaluación, sin revisión independiente todavía): [`docs/VERIFICACION_VALIDACION.md`](docs/VERIFICACION_VALIDACION.md) ([PDF](docs/verificacion_validacion_lsn.pdf)).
 
 - **Validado:** posición de Sol y Tierra contra JPL Horizons en 20 fechas y 3 sitios (diferencia máxima de 0,00003° en elevación). El código del horizonte coincide con casos analíticos sintéticos. El JavaScript del navegador coincide con Python y Horizons.
 - **Validado en cantidad de luz:** visibilidad del Sol contra el producto IMG de LROC WAC (`WAC_POLE_ILL_PCT_SOUTH_100M`, de febrero de 2010 a febrero de 2011, 100 m/píxel, umbral conservador de iluminación), con la configuración de la app y sin factor de calibración. 121 celdas de Site04: sesgo −0,3 puntos, MAE 1,3, r 0,985, pendiente 1,00.

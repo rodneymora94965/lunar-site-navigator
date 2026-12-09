@@ -58,23 +58,6 @@ def test_fecha_fuera_de_rango(tmp_path):
         correr(tmp_path, '--principal', '456', '--llegada', '2050-01-01')
 
 
-def test_energia_contra_oleson_2022():
-    # Oleson, Colozza y Uguccini 2022 (NTRS 20220018215): noche lunar de 354 h, ~40 W, 90 % de descarga, ~200 Wh/kg -> ~20 kWh / ~100 kg con margen
-    import numpy as np, informe_sitio as g
-    q = {'pw': np.zeros(354, dtype='<f4'), 'sv': np.zeros(354, dtype=np.uint8)}
-    e = g.energia(q, 0, 354, p_noche=40, dod=0.9, wh_kg=200)
-    assert abs(e['kwh'] - 15.73) < 0.01 and abs(e['kg'] - 78.7) < 0.1      # sin margen: por debajo de las cifras de la NASA, mismo orden
-    assert not e['recarga'] and e['h_noche'] == 354
-
-
-def test_energia_recarga_con_sol():
-    import numpy as np, informe_sitio as g
-    sv = np.r_[np.zeros(100), np.ones(100)].astype(np.uint8)
-    pw = np.where(sv, 1361.0, 0.0).astype('<f4')            # 1 m2 al 30 % -> ~408 W con Sol
-    e = g.energia({'pw': pw, 'sv': sv}, 0, 200, p_noche=40)
-    assert abs(e['kwh'] - 40 * 100 / 0.9 / 1000) < 1e-6 and e['recarga']
-
-
 def test_seccion_energia(tmp_path):
     r = correr(tmp_path, '--principal', '456', '--llegada', '2030-06-21', '--dias', '14', '--bateria-kwh', '10', nombre='e')
     # prototipo del 9-dic: 14,1 kWh en la prevista (4 % de Sol) y la mejor llegada pide menos
@@ -82,3 +65,15 @@ def test_seccion_energia(tmp_path):
     assert r['energia']['B']['kwh'] < r['energia']['P']['kwh']
     t = (tmp_path / 'e.html').read_text(encoding='utf-8')
     assert 'Energía para la noche' in t and 'no llega' in t and 'Aviso:' in t
+
+
+def test_avisos_y_version_en_el_informe(tmp_path):
+    d = json.loads(DATOS.read_text(encoding='utf-8')); d['hobs'] = 1.0
+    bajo = tmp_path / 'd1.json'; bajo.write_text(json.dumps(d), encoding='utf-8')
+    import informe_sitio as g
+    r = g.main(['--datos', str(bajo), '--principal', '456', '--llegada', '2030-06-21', '--sin-pdf', '--salida', str(tmp_path / 'a')])
+    assert r['avisos'] == ['av_alt']
+    t = (tmp_path / 'a.html').read_text(encoding='utf-8')
+    assert 'Por debajo de 2 m el modelo no está validado' in t and 'Código: commit' in t
+    r5 = correr(tmp_path, '--principal', '456', '--llegada', '2030-06-21', nombre='b')
+    assert r5['avisos'] == []

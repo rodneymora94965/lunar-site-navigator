@@ -68,6 +68,9 @@ T = {
   se_bat='<b>Con la batería indicada de {b} kWh</b> el módulo {v} en la llegada prevista y {v2} en la mejor llegada.', se_ok='llega', se_nok='no llega (faltan {x} kWh)',
   te='<b>Tabla {n}.</b> Batería necesaria para {dias} días, por sitio.', ence=['Sitio', 'Prevista: kWh', 'Prevista: kg', 'Mejor: kWh', 'Mejor: kg'],
   se_ref='<b>Referencias:</b> con este mismo cálculo, una noche lunar completa (354 h) a 40 W pide 15,7 kWh y unos 79 kg a 200 Wh/kg. La NASA (Oleson et al. 2022, NTRS 20220018215) estima unos 20 kWh y 100 kg, con margen, para un aterrizador genérico. El rover VIPER de la NASA aguantaba como máximo 50 horas de oscuridad continua. SLIM, de JAXA, no se diseñó para la noche y aun así sobrevivió tres: sobrevivir sin diseño es suerte, no un plan.',
+  av_lat='<b>Aviso:</b> el punto está a {lat}° de latitud, fuera de la zona donde podemos comparar con mapas de la NASA (de 85° S al polo). Sus cifras no están validadas contra mediciones ni contra otros cálculos.',
+  av_alt='<b>Aviso:</b> panel o antena a {h} m. Por debajo de 2 m el modelo no está validado: frente a Gläser et al. 2018 da menos luz que lo publicado a ras del suelo.',
+  version='Código: commit {c}',
   s5='{n}. Qué tan firme es el resultado',
   b_rng='<b>Al mover el punto ±100 m</b>, el Sol de {sitio} en todo el periodo de 19 años va de {s0} a {s1} %, y Sol con Tierra de {b0} a {b1} %.',
   b_val='<b>Contra mapas de la NASA:</b> el modelo da {m} % de Sol en este sitio; LROC (imágenes 2010-2011) da {l} % y PGDA (cálculo de la NASA con LOLA, promedio de 18,6 años) da {p} %.',
@@ -140,6 +143,9 @@ T['en'] = dict(T['es'], **dict(
   se_bat='<b>With the given {b} kWh battery</b> the lander {v} on the planned arrival and {v2} on the best arrival.', se_ok='makes it', se_nok='falls short ({x} kWh missing)',
   te='<b>Table {n}.</b> Battery needed for {dias} days, by site.', ence=['Site', 'Planned: kWh', 'Planned: kg', 'Best: kWh', 'Best: kg'],
   se_ref='<b>References:</b> with this same calculation, a full lunar night (354 h) at 40 W needs 15.7 kWh and about 79 kg at 200 Wh/kg. NASA (Oleson et al. 2022, NTRS 20220018215) estimates about 20 kWh and 100 kg, with margin, for a generic lander. The NASA VIPER rover could endure at most 50 hours of continuous darkness. JAXA SLIM was not designed for the night and still survived three: surviving without design is luck, not a plan.',
+  av_lat='<b>Warning:</b> the point is at {lat}° latitude, outside the area where we can compare with NASA maps (85° S to the pole). Its figures are not validated against measurements or other computations.',
+  av_alt='<b>Warning:</b> panel or antenna at {h} m. Below 2 m the model is not validated: against Glaser et al. 2018 it gives less light than published at ground level.',
+  version='Code: commit {c}',
   s5='{n}. How robust the result is',
   b_rng='<b>Moving the point ±100 m</b>, the sunlight of {sitio} over the 19-year period ranges from {s0} to {s1}%, and Sun with Earth from {b0} to {b1}%.',
   b_val='<b>Against NASA maps:</b> the model gives {m}% sunlight at this site; LROC (2010-2011 images) gives {l}% and PGDA (NASA computation from LOLA, 18.6-year average) gives {p}%.',
@@ -234,6 +240,29 @@ def calendario(D, sid, anio, dias):
         d += dt.timedelta(days=1)
     if not out:
         raise ValueError(f'No hay datos para el año {anio}.')
+    return out
+
+
+def commit_codigo():
+    """Commit corto del repositorio que genera el informe (+ si hay cambios sin guardar); 'desconocido' sin git."""
+    import subprocess
+    try:
+        c = subprocess.run(['git', '-C', str(AQUI.parent), 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True, timeout=10).stdout.strip()
+        if not c:
+            return 'desconocido'
+        sucio = subprocess.run(['git', '-C', str(AQUI.parent), 'status', '--porcelain', '--untracked-files=no'], capture_output=True, text=True, timeout=10).stdout.strip()
+        return c + (' + cambios locales' if sucio else '')
+    except Exception:
+        return 'desconocido'
+
+
+def avisos_dominio(lat, hobs):
+    """Claves de aviso cuando el punto o la altura quedan fuera del dominio validado (docs/VERIFICACION_VALIDACION.md)."""
+    out = []
+    if lat is not None and float(lat) > -85.0:
+        out.append('av_lat')
+    if hobs < 2.0:
+        out.append('av_alt')
     return out
 
 
@@ -443,13 +472,16 @@ def construir(a):
     resumen3 = L['r_alt'].format(alt=nombre(alt), both=num(W[alt]['P']['both'])) if alt and W[alt]['P']['both'] > wP['both'] + 5 else ''
     r1 = (L['r_mala'] if wP['both'] < 30 else L['r_buena']).format(plan=fecha(plan), sitio=nombre(P), sun=num(wP['sun']), both=num(wP['both']), night=num(wP['night'], 1))
     hoy = dt.date.today()
+    av = avisos_dominio(q['meta'].get('lat'), D.hobs)
+    AV = ''.join('<p>' + L[k].format(lat=num(float(q['meta']['lat']), 2), h=num(D.hobs, 1 if D.hobs % 1 else 0)) + '</p>' for k in av)
+    version = commit_codigo()
     hobs_txt = num(D.hobs, 1 if D.hobs % 1 else 0)
 
     css = open(AQUI / 'informe.css', encoding='utf-8').read()
     html = f'''<!doctype html><html lang="{a.idioma}"><head><meta charset="utf-8"><title>{L["kicker"]} · {nombre(P)}</title><style>{css}</style></head><body>
 <div class="kicker">{L["kicker"]}</div><h1>{L["titulo"].format(sitio=nombre(P))}</h1>
 <div class="meta">{'<span class="ej">' + L['ej'] + '</span> &nbsp;' if a.ejemplo else ''}{L["meta"].format(dias=a.dias, plan=fecha(plan), h=hobs_txt, hoy=fecha(hoy))}{(' · ' + a.cliente) if a.cliente else ''}</div>
-<div class="box"><p><b>{L["corto"]}</b> {r1}</p><p>{resumen2}</p>{'<p>' + resumen3 + '</p>' if resumen3 else ''}</div>
+<div class="box"><p><b>{L["corto"]}</b> {r1}</p><p>{resumen2}</p>{'<p>' + resumen3 + '</p>' if resumen3 else ''}{AV}</div>
 <div class="kpis">
 <div class="kpi"><b>{num(wP['both'])} % → {num(wB['both'])} %</b><span>{L["k1"]}</span></div>
 <div class="kpi"><b>{num(wP['sun'])} % → {num(wB['sun'])} %</b><span>{L["k2"]}</span></div>
@@ -468,7 +500,7 @@ def construir(a):
 <h2>{L["s6"].format(n=7)}</h2>{li([L["m1"], L["m2"].format(terreno=terreno), L["m3"]])}
 <h2>{L["s7"].format(n=8)}</h2>{li([L["l1"], L["l2"], L["l3"], l4, L["l5"], L["l7"], L["l6"]])}
 <h2>{L["s8"].format(n=9)}</h2><p>{L["d1"].format(csv=csv_name, sitio=nombre(P))}</p>
-<div class="pie">{L["pie"]}</div></body></html>'''
+<div class="pie">{L["pie"]} {L["version"].format(c=version)}.</div></body></html>'''
 
     # CSV
     with open(a.salida + '.csv', 'w', newline='', encoding='utf-8') as fh:
@@ -496,7 +528,7 @@ def construir(a):
     Path(a.salida + '.html').write_text(html, encoding='utf-8')
     resumen = dict(principal=P, plan=str(plan.date()), mejor=str(mejor.date()), P={k: round(float(v), 2) for k, v in wP.items() if np.ndim(v) == 0},
                    B={k: round(float(v), 2) for k, v in wB.items() if np.ndim(v) == 0}, enlace_h=(LP['h_enlace'], LB['h_enlace']), dsn_h=LB['h_dsn'],
-                   ventanas=len(VB), ventana_larga_h=largo, alturas=[Dk.hobs for Dk in DS],
+                   ventanas=len(VB), ventana_larga_h=largo, alturas=[Dk.hobs for Dk in DS], avisos=av, commit=version,
                    energia={k: {c: (bool(v) if c == 'recarga' else round(float(v), 2)) for c, v in e.items()} for k, e in (('P', eP), ('B', eB))})
     return resumen
 
