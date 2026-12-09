@@ -59,6 +59,15 @@ T = {
   t5cap='Tasa: la mayor de las horas con enlace, con un tope de {tope} Mbps que depende del radio. Volumen: suma de todas las horas con enlace, como si la DSN estuviera asignada todo ese tiempo; en la práctica la DSN se comparte y se agenda.',
   s4dec='<b>Lo que decide el resultado</b> no suele ser la potencia: lo deciden las horas con Tierra visible y el rebote de la señal en el suelo, porque desde el polo sur la Tierra se ve a menos de {emax}° de altura. JPL usa 20 a 25 dB como peor caso en banda X por debajo de unos 12°; no hay un modelo validado para un sitio concreto, por eso la tabla da los dos extremos.',
   sup='<b>Supuestos:</b> {f} MHz; {w} W de salida y {perd} dB de pérdidas; {ants}; {apunt} dB de apuntamiento; DSN de 34 m con 68,2 dBi y 26,6 K, más 83 K de ruido de la Luna en su borde (JPL); codificación convolucional (7,1/2) con umbral de 2,81 dB; distancia real de cada hora desde el complejo que ve la Luna más alta. <b>Validación:</b> la calculadora reproduce línea por línea la tabla de diseño publicada por JPL para un aterrizador en banda X (TDA PR 42-127D, ±0,01 dB), y la posición de la Luna vista desde Goldstone coincide con JPL Horizons (menos de 0,001° y 2 km).',
+  se='{n}. Energía para la noche',
+  sep='Balance de energía hora a hora: con Sol, el panel ({area} m² al {eff} %) carga la batería y el módulo consume {pd} W; sin Sol consume {pn} W para sobrevivir. La batería necesaria es el mayor déficit acumulado dividido por la profundidad de descarga ({dod} %), y la masa usa {whkg} Wh/kg. Se supone que el módulo aterriza con la batería llena. Los valores por defecto son los de un aterrizador genérico de la NASA; conviene poner los del módulo real.',
+  se_plan='<b>Llegada prevista:</b> hace falta una batería de <b>{kwh} kWh</b> (unos {kg} kg); {rec}',
+  se_mej='<b>Mejor llegada:</b> <b>{kwh} kWh</b> (unos {kg} kg); {rec}',
+  se_si='al final de la misión el panel ya la volvió a llenar.', se_no='al final de la misión le faltan {f} kWh para estar llena (termina en sombra; el siguiente periodo de Sol la recupera).', se_no2='al final de la misión le faltan {f} kWh para estar llena: el Sol de la misión no alcanza a recuperarla.',
+  se_osc='<b>Aviso:</b> en la llegada prevista hay Sol solo el {sun} % del tiempo. La misión vive casi solo de la carga con que aterriza.',
+  se_bat='<b>Con la batería indicada de {b} kWh</b> el módulo {v} en la llegada prevista y {v2} en la mejor llegada.', se_ok='llega', se_nok='no llega (faltan {x} kWh)',
+  te='<b>Tabla {n}.</b> Batería necesaria para {dias} días, por sitio.', ence=['Sitio', 'Prevista: kWh', 'Prevista: kg', 'Mejor: kWh', 'Mejor: kg'],
+  se_ref='<b>Referencias:</b> con este mismo cálculo, una noche lunar completa (354 h) a 40 W pide 15,7 kWh y unos 79 kg a 200 Wh/kg. La NASA (Oleson et al. 2022, NTRS 20220018215) estima unos 20 kWh y 100 kg, con margen, para un aterrizador genérico. El rover VIPER de la NASA aguantaba como máximo 50 horas de oscuridad continua. SLIM, de JAXA, no se diseñó para la noche y aun así sobrevivió tres: sobrevivir sin diseño es suerte, no un plan.',
   s5='{n}. Qué tan firme es el resultado',
   b_rng='<b>Al mover el punto ±100 m</b>, el Sol de {sitio} en todo el periodo de 19 años va de {s0} a {s1} %, y Sol con Tierra de {b0} a {b1} %.',
   b_val='<b>Contra mapas de la NASA:</b> el modelo da {m} % de Sol en este sitio; LROC (imágenes 2010-2011) da {l} % y PGDA (cálculo de la NASA con LOLA, promedio de 18,6 años) da {p} %.',
@@ -76,6 +85,7 @@ T = {
   l4='<b>La altura del panel o la antena cambia las cifras.</b> Este informe usa {h} m{otras}.', l4o=' y compara {hs} m',
   l5='<b>El Sol cuenta como punto</b> en los porcentajes. Contar su borde da valores algo más altos.',
   l6='No es un producto de la NASA ni está avalado por ella. Usa datos públicos de la NASA.',
+  l7='<b>La energía es un balance, no un modelo térmico.</b> No dice si la batería o la electrónica aguantan el frío de la noche (unos −170 °C): la potencia para sobrevivir debe incluir los calentadores del módulo.',
   s8='{n}. Datos entregados',
   d1='El archivo <b>{csv}</b> trae, hora a hora, las dos misiones (prevista y mejor) para todos los sitios: elevación, azimut y margen del Sol y la Tierra sobre el terreno, si son visibles, fracción del disco solar visible, potencia del modelo y, para {sitio}, el complejo DSN, si hay enlace posible y la tasa de cada antena.',
   pie='Solaris Core · Roney Rigg Mora · solariscore.com.co · Datos: NASA SPICE/NAIF (DE440), LOLA/LRO, LROC y PGDA (PDS); enlace: tablas de diseño y reportes de JPL (TDA/IPN) y JPL Horizons. Código abierto (MIT): github.com/rodneymora94965/lunar-site-navigator. Informe preparado con ayuda de IA y verificado con las pruebas del proyecto.',
@@ -121,6 +131,15 @@ T['en'] = dict(T['es'], **dict(
   t5cap='Rate: the highest over the link hours, capped at {tope} Mbps, which depends on the radio. Volume: sum over all link hours, as if the DSN were allocated all that time; in practice the DSN is shared and scheduled.',
   s4dec='<b>What decides the result</b> is usually not power: it is the hours with Earth in view and ground multipath, because from the south pole Earth stays below {emax}° elevation. JPL uses 20 to 25 dB as an X-band worst case below about 12°; there is no validated model for a specific site, so the table gives both extremes.',
   sup='<b>Assumptions:</b> {f} MHz; {w} W output and {perd} dB losses; {ants}; {apunt} dB pointing loss; DSN 34 m with 68.2 dBi and 26.6 K, plus 83 K of lunar limb noise (JPL); (7,1/2) convolutional coding with a 2.81 dB threshold; actual range each hour from the complex seeing the Moon highest. <b>Validation:</b> the calculator reproduces line by line JPL\'s published X-band lander design control table (TDA PR 42-127D, ±0.01 dB), and the Moon position seen from Goldstone matches JPL Horizons (under 0.001° and 2 km).',
+  se='{n}. Energy for the night',
+  sep='Hour-by-hour energy balance: with sunlight the panel ({area} m2 at {eff}%) charges the battery and the lander draws {pd} W; without sunlight it draws {pn} W to survive. The required battery is the largest accumulated deficit divided by the depth of discharge ({dod}%), and the mass uses {whkg} Wh/kg. The lander is assumed to land with a full battery. Defaults are those of a generic NASA lander; use the real lander values.',
+  se_plan='<b>Planned arrival:</b> a battery of <b>{kwh} kWh</b> is needed (about {kg} kg); {rec}',
+  se_mej='<b>Best arrival:</b> <b>{kwh} kWh</b> (about {kg} kg); {rec}',
+  se_si='by the end of the mission the panel has refilled it.', se_no='by the end of the mission it is {f} kWh short of full (it ends in shadow; the next sunlit period refills it).', se_no2='by the end of the mission it is still {f} kWh short of full: the mission sunlight cannot recover it.',
+  se_osc='<b>Warning:</b> on the planned arrival there is sunlight only {sun}% of the time. The mission lives almost entirely on the charge it lands with.',
+  se_bat='<b>With the given {b} kWh battery</b> the lander {v} on the planned arrival and {v2} on the best arrival.', se_ok='makes it', se_nok='falls short ({x} kWh missing)',
+  te='<b>Table {n}.</b> Battery needed for {dias} days, by site.', ence=['Site', 'Planned: kWh', 'Planned: kg', 'Best: kWh', 'Best: kg'],
+  se_ref='<b>References:</b> with this same calculation, a full lunar night (354 h) at 40 W needs 15.7 kWh and about 79 kg at 200 Wh/kg. NASA (Oleson et al. 2022, NTRS 20220018215) estimates about 20 kWh and 100 kg, with margin, for a generic lander. The NASA VIPER rover could endure at most 50 hours of continuous darkness. JAXA SLIM was not designed for the night and still survived three: surviving without design is luck, not a plan.',
   s5='{n}. How robust the result is',
   b_rng='<b>Moving the point ±100 m</b>, the sunlight of {sitio} over the 19-year period ranges from {s0} to {s1}%, and Sun with Earth from {b0} to {b1}%.',
   b_val='<b>Against NASA maps:</b> the model gives {m}% sunlight at this site; LROC (2010-2011 images) gives {l}% and PGDA (NASA computation from LOLA, 18.6-year average) gives {p}%.',
@@ -138,6 +157,7 @@ T['en'] = dict(T['es'], **dict(
   l4='<b>Panel or antenna height changes the figures.</b> This report uses {h} m{otras}.', l4o=' and compares {hs} m',
   l5='<b>The Sun counts as a point</b> in the percentages. Counting its limb gives somewhat higher values.',
   l6='It is not a NASA product and is not endorsed by NASA. It uses public NASA data.',
+  l7='<b>Energy is a balance, not a thermal model.</b> It does not say whether the battery or electronics withstand the night cold (about −170 °C): the survival power must include the lander heaters.',
   s8='{n}. Data delivered',
   d1='The file <b>{csv}</b> holds, hour by hour, both missions (planned and best) for all sites: elevation, azimuth and margin of the Sun and Earth above the terrain, whether they are visible, visible fraction of the solar disc, model power and, for {sitio}, the DSN complex, whether a link is possible and the rate for each antenna.',
   pie='Solaris Core · Roney Rigg Mora · solariscore.com.co · Data: NASA SPICE/NAIF (DE440), LOLA/LRO, LROC and PGDA (PDS); link: JPL design tables and reports (TDA/IPN) and JPL Horizons. Open source (MIT): github.com/rodneymora94965/lunar-site-navigator. Report prepared with AI assistance and checked with the project tests.',
@@ -215,6 +235,22 @@ def calendario(D, sid, anio, dias):
     if not out:
         raise ValueError(f'No hay datos para el año {anio}.')
     return out
+
+
+# ---------------------------------------------------------------- energia para la noche
+def energia(q, a, h, p_noche=40.0, p_dia=None, dod=0.9, wh_kg=200.0, area=AREA, eff=EFF):
+    """Balance de energia hora a hora (no termico). Con Sol el panel carga y el modulo consume p_dia;
+    sin Sol consume p_noche. Supone aterrizaje con bateria llena. Bateria = mayor deficit / profundidad de descarga."""
+    p_dia = p_noche if p_dia is None else p_dia
+    sol = np.asarray(q['pw'][a:a + h], dtype=float) * area * eff
+    sv = np.asarray(q['sv'][a:a + h]).astype(bool)
+    neto = np.where(sv, p_dia, p_noche) - sol   # Wh por hora (paso de 1 h); con el centro del Sol oculto el borde visible aun da algo de potencia
+    d = dmax = 0.0
+    for x in neto:
+        d = max(0.0, d + x); dmax = max(dmax, d)
+    kwh = dmax / dod / 1000
+    return dict(kwh=kwh, kg=kwh * 1000 / wh_kg, falta_kwh=d / 1000, recarga=d <= 0.01 * dmax + 1e-9,
+                sun=100 * sv.mean(), h_noche=largo_falso(sv))
 
 
 # ---------------------------------------------------------------- enlace (solo sitio principal)
@@ -364,6 +400,23 @@ def construir(a):
              f'<p class="cap">{L["t5cap"].format(tope=num(a.tope_mbps, 1 if a.tope_mbps % 1 else 0))}</p><p>{L["s4dec"].format(emax=num(math.ceil(emax)))}</p>'
              f'<p class="cap">{L["sup"].format(f=sup["f"], w=num(sup["w"]), perd=num(-sup["perd"], 1), ants=ants, apunt=num(-sup["apunt"], 1))}</p>')
 
+    li = lambda xs: '<ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
+    # energia para la noche
+    ek = dict(p_noche=a.potencia_noche_w, p_dia=a.potencia_dia_w, dod=a.dod, wh_kg=a.wh_kg)
+    E = {s: (energia(D.sites[s], aP, H, **ek), energia(D.sites[s], aB, H, **ek)) for s in IDS}
+    eP, eB = E[P]
+    def rec(e): return L['se_si'] if e['recarga'] else L['se_no' if e['falta_kwh'] < 0.5 * e['kwh'] * a.dod else 'se_no2'].format(f=num(e['falta_kwh'], 1))
+    pe = [L['se_plan'].format(kwh=num(eP['kwh'], 1), kg=num(eP['kg']), rec=rec(eP)), L['se_mej'].format(kwh=num(eB['kwh'], 1), kg=num(eB['kg']), rec=rec(eB))]
+    if eP['sun'] < 5:
+        pe.append(L['se_osc'].format(sun=num(eP['sun'])))
+    if a.bateria_kwh:
+        def ver(e): return L['se_ok'] if e['kwh'] <= a.bateria_kwh else L['se_nok'].format(x=num(e['kwh'] - a.bateria_kwh, 1))
+        pe.append(L['se_bat'].format(b=num(a.bateria_kwh, 1), v=ver(eP), v2=ver(eB)))
+    pdia = a.potencia_noche_w if a.potencia_dia_w is None else a.potencia_dia_w
+    TE = tabla(L['ence'], [[nombre(s), num(E[s][0]['kwh'], 1), num(E[s][0]['kg']), num(E[s][1]['kwh'], 1), num(E[s][1]['kg'])] for s in IDS])
+    SEC_E = (f'<h2>{L["se"].format(n=5)}</h2><p>{L["sep"].format(area=num(AREA), eff=num(100 * EFF), pd=num(pdia), pn=num(a.potencia_noche_w), dod=num(100 * a.dod), whkg=num(a.wh_kg))}</p>'
+             + li(pe) + f'<p>{L["te"].format(n=n_tab + 1, dias=a.dias)}</p>{TE}<p class="cap">{L["se_ref"]}</p>')
+
     # solidez
     m = q['meta']; r = m.get('rng') or {}
     sol19 = 100 * q['sv'].mean()
@@ -379,7 +432,6 @@ def construir(a):
     otras = sorted({Dk.hobs for Dk in DS} - {D.hobs})
     l4 = L['l4'].format(h=num(D.hobs, 1 if D.hobs % 1 else 0), otras=L['l4o'].format(hs=lista_y([num(x, 1 if x % 1 else 0) for x in otras])) if otras else '')
     csv_name = Path(a.salida).name + '.csv'
-    li = lambda xs: '<ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
 
     if wB['both'] - wP['both'] < 0.5:
         resumen2 = L['r_igual'].format(anio=anio, dias=a.dias)
@@ -409,10 +461,11 @@ def construir(a):
 <p>{L["t4"].format(mejor=fecha(mejor))}</p>{T4 or '<p>' + L['t4none'] + '</p>'}{'<p class="cap">' + L['t4cap'].format(h=largo) + '</p>' if VB else ''}
 {SEC_H}
 {SEC_L}
-<h2>{L["s5"].format(n=5)}</h2>{li(b)}
-<h2>{L["s6"].format(n=6)}</h2>{li([L["m1"], L["m2"].format(terreno=terreno), L["m3"]])}
-<h2>{L["s7"].format(n=7)}</h2>{li([L["l1"], L["l2"], L["l3"], l4, L["l5"], L["l6"]])}
-<h2>{L["s8"].format(n=8)}</h2><p>{L["d1"].format(csv=csv_name, sitio=nombre(P))}</p>
+{SEC_E}
+<h2>{L["s5"].format(n=6)}</h2>{li(b)}
+<h2>{L["s6"].format(n=7)}</h2>{li([L["m1"], L["m2"].format(terreno=terreno), L["m3"]])}
+<h2>{L["s7"].format(n=8)}</h2>{li([L["l1"], L["l2"], L["l3"], l4, L["l5"], L["l7"], L["l6"]])}
+<h2>{L["s8"].format(n=9)}</h2><p>{L["d1"].format(csv=csv_name, sitio=nombre(P))}</p>
 <div class="pie">{L["pie"]}</div></body></html>'''
 
     # CSV
@@ -441,7 +494,8 @@ def construir(a):
     Path(a.salida + '.html').write_text(html, encoding='utf-8')
     resumen = dict(principal=P, plan=str(plan.date()), mejor=str(mejor.date()), P={k: round(float(v), 2) for k, v in wP.items() if np.ndim(v) == 0},
                    B={k: round(float(v), 2) for k, v in wB.items() if np.ndim(v) == 0}, enlace_h=(LP['h_enlace'], LB['h_enlace']), dsn_h=LB['h_dsn'],
-                   ventanas=len(VB), ventana_larga_h=largo, alturas=[Dk.hobs for Dk in DS])
+                   ventanas=len(VB), ventana_larga_h=largo, alturas=[Dk.hobs for Dk in DS],
+                   energia={k: {c: (bool(v) if c == 'recarga' else round(float(v), 2)) for c, v in e.items()} for k, e in (('P', eP), ('B', eB))})
     return resumen
 
 
@@ -468,6 +522,11 @@ def main(argv=None):
     p.add_argument('--potencia-w', type=float, default=15.0)
     p.add_argument('--ganancia', type=float, action='append', help='ganancia de antena en dBi (repetible; por defecto 25,5 y 6,9)')
     p.add_argument('--tope-mbps', type=float, default=2.0, help='tasa maxima del radio')
+    p.add_argument('--potencia-noche-w', type=float, default=40.0, help='consumo para sobrevivir sin Sol, W (por defecto 40: aterrizador generico de la NASA, Oleson et al. 2022)')
+    p.add_argument('--potencia-dia-w', type=float, help='consumo con Sol, W (por defecto igual al de la noche)')
+    p.add_argument('--dod', type=float, default=0.9, help='profundidad de descarga de la bateria (0-1)')
+    p.add_argument('--wh-kg', type=float, default=200.0, help='energia especifica de la bateria, Wh/kg')
+    p.add_argument('--bateria-kwh', type=float, help='bateria del modulo, kWh (opcional: da un veredicto llega / no llega)')
     p.add_argument('--cliente', default='', help='texto opcional en la cabecera (p. ej. nombre del equipo)')
     p.add_argument('--ejemplo', action='store_true', help='marcar como EJEMPLO')
     p.add_argument('--salida', default='informe_sitio')
