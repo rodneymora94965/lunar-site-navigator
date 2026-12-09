@@ -59,7 +59,7 @@ This criterion is our own judgment, set after seeing the data. It is not a NASA 
 
 ### Validation
 
-Full summary: `auditoria/validacion/RESUMEN_VALIDACION.md`. Verification and validation report organized by NASA-STD-7009B credibility factors (self-assessment, not yet independently reviewed; in Spanish for now): [`docs/VERIFICACION_VALIDACION.md`](docs/VERIFICACION_VALIDACION.md) ([PDF](docs/verificacion_validacion_lsn.pdf)).
+Full summary: `auditoria/validacion/RESUMEN_VALIDACION.md`. Verification and validation report organized by NASA-STD-7009B credibility factors (self-assessment, not yet independently reviewed): [`docs/VERIFICATION_VALIDATION.md`](docs/VERIFICATION_VALIDATION.md) ([PDF](docs/verification_validation_lsn.pdf)).
 
 - **Validated:** Sun and Earth positions against JPL Horizons at 20 dates and 3 sites (maximum elevation difference 0.00003°). The horizon code matches synthetic analytic cases. The browser JavaScript matches Python and Horizons.
 - **Validated for amount of light:** Sun visibility against the LROC WAC IMG product (`WAC_POLE_ILL_PCT_SOUTH_100M`, February 2010 to February 2011, 100 m/pixel, conservative illumination threshold), with the app's configuration and no calibration factor. 121 Site04 cells: bias −0.3 points, MAE 1.3, r 0.985, slope 1.00.

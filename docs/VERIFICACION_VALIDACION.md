@@ -1,5 +1,7 @@
 # Informe de verificación y validación — Lunar Site Navigator
 
+*[English](VERIFICATION_VALIDATION.md)*
+
 **Versión evaluada:** repositorio `lunar-site-navigator`, la versión publicada junto con este informe (sobre el commit `21284c3`, 9 de diciembre de 2026) · **Autor:** Roney Rigg Mora, Solaris Core (ORCID 0009-0009-4912-3435) · **Fecha del informe:** 9 de diciembre de 2026
 
 > **Qué es este documento.** Una autoevaluación de credibilidad del modelo, ordenada según los factores de la norma de la NASA para modelos y simulaciones, NASA-STD-7009B (aprobada el 5 de marzo de 2024). **No es una evaluación hecha ni avalada por la NASA**, y no la ha revisado todavía ninguna persona independiente (ver la sección 6). La norma no exige un nivel mínimo en cada factor; pide que se registre y se informe lo que hay. Eso es lo que hace este informe. No asignamos niveles numéricos: damos la evidencia de cada factor y lo que falta.
