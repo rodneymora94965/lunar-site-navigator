@@ -61,9 +61,9 @@ T = {
   sup='<b>Supuestos:</b> {f} MHz; {w} W de salida y {perd} dB de pérdidas; {ants}; {apunt} dB de apuntamiento; DSN de 34 m con 68,2 dBi y 26,6 K, más 83 K de ruido de la Luna en su borde (JPL); codificación convolucional (7,1/2) con umbral de 2,81 dB; distancia real de cada hora desde el complejo que ve la Luna más alta. <b>Validación:</b> la calculadora reproduce línea por línea la tabla de diseño publicada por JPL para un aterrizador en banda X (TDA PR 42-127D, ±0,01 dB), y la posición de la Luna vista desde Goldstone coincide con JPL Horizons (menos de 0,001° y 2 km).',
   se='{n}. Energía para la noche',
   sep='Balance de energía hora a hora: con Sol, el panel ({area} m² al {eff} %) carga la batería y el módulo consume {pd} W; sin Sol consume {pn} W para sobrevivir. La batería necesaria es el mayor déficit acumulado dividido por la profundidad de descarga ({dod} %), y la masa usa {whkg} Wh/kg. Se supone que el módulo aterriza con la batería llena. Los valores por defecto son los de un aterrizador genérico de la NASA; conviene poner los del módulo real.',
-  se_plan='<b>Llegada prevista:</b> hace falta una batería de <b>{kwh} kWh</b> (unos {kg} kg); {rec}',
+  q_plan='Llegada prevista', q_mej='Mejor llegada', se_plan='<b>Llegada prevista:</b> hace falta una batería de <b>{kwh} kWh</b> (unos {kg} kg); {rec}',
   se_mej='<b>Mejor llegada:</b> <b>{kwh} kWh</b> (unos {kg} kg); {rec}',
-  se_si='al final de la misión el panel ya la volvió a llenar.', se_no='al final de la misión le faltan {f} kWh para estar llena (termina en sombra; el siguiente periodo de Sol la recupera).', se_no2='al final de la misión le faltan {f} kWh para estar llena: el Sol de la misión no alcanza a recuperarla.',
+  se_cero='<b>{q}:</b> no hace falta batería para la noche: el Sol se ve todo el tiempo de la misión.', se_si='al final de la misión el panel ya la volvió a llenar.', se_no='al final de la misión le faltan {f} kWh para estar llena (termina en sombra; el siguiente periodo de Sol la recupera).', se_no2='al final de la misión le faltan {f} kWh para estar llena: el Sol de la misión no alcanza a recuperarla.',
   se_osc='<b>Aviso:</b> en la llegada prevista hay Sol solo el {sun} % del tiempo. La misión vive casi solo de la carga con que aterriza.',
   se_bat='<b>Con la batería indicada de {b} kWh</b> el módulo {v} en la llegada prevista y {v2} en la mejor llegada.', se_ok='llega', se_nok='no llega (faltan {x} kWh)',
   te='<b>Tabla {n}.</b> Batería necesaria para {dias} días, por sitio.', ence=['Sitio', 'Prevista: kWh', 'Prevista: kg', 'Mejor: kWh', 'Mejor: kg'],
@@ -133,9 +133,9 @@ T['en'] = dict(T['es'], **dict(
   sup='<b>Assumptions:</b> {f} MHz; {w} W output and {perd} dB losses; {ants}; {apunt} dB pointing loss; DSN 34 m with 68.2 dBi and 26.6 K, plus 83 K of lunar limb noise (JPL); (7,1/2) convolutional coding with a 2.81 dB threshold; actual range each hour from the complex seeing the Moon highest. <b>Validation:</b> the calculator reproduces line by line JPL\'s published X-band lander design control table (TDA PR 42-127D, ±0.01 dB), and the Moon position seen from Goldstone matches JPL Horizons (under 0.001° and 2 km).',
   se='{n}. Energy for the night',
   sep='Hour-by-hour energy balance: with sunlight the panel ({area} m2 at {eff}%) charges the battery and the lander draws {pd} W; without sunlight it draws {pn} W to survive. The required battery is the largest accumulated deficit divided by the depth of discharge ({dod}%), and the mass uses {whkg} Wh/kg. The lander is assumed to land with a full battery. Defaults are those of a generic NASA lander; use the real lander values.',
-  se_plan='<b>Planned arrival:</b> a battery of <b>{kwh} kWh</b> is needed (about {kg} kg); {rec}',
+  q_plan='Planned arrival', q_mej='Best arrival', se_plan='<b>Planned arrival:</b> a battery of <b>{kwh} kWh</b> is needed (about {kg} kg); {rec}',
   se_mej='<b>Best arrival:</b> <b>{kwh} kWh</b> (about {kg} kg); {rec}',
-  se_si='by the end of the mission the panel has refilled it.', se_no='by the end of the mission it is {f} kWh short of full (it ends in shadow; the next sunlit period refills it).', se_no2='by the end of the mission it is still {f} kWh short of full: the mission sunlight cannot recover it.',
+  se_cero='<b>{q}:</b> no battery is needed for the night: the Sun is in view for the whole mission.', se_si='by the end of the mission the panel has refilled it.', se_no='by the end of the mission it is {f} kWh short of full (it ends in shadow; the next sunlit period refills it).', se_no2='by the end of the mission it is still {f} kWh short of full: the mission sunlight cannot recover it.',
   se_osc='<b>Warning:</b> on the planned arrival there is sunlight only {sun}% of the time. The mission lives almost entirely on the charge it lands with.',
   se_bat='<b>With the given {b} kWh battery</b> the lander {v} on the planned arrival and {v2} on the best arrival.', se_ok='makes it', se_nok='falls short ({x} kWh missing)',
   te='<b>Table {n}.</b> Battery needed for {dias} days, by site.', ence=['Site', 'Planned: kWh', 'Planned: kg', 'Best: kWh', 'Best: kg'],
@@ -395,7 +395,8 @@ def construir(a):
                            tasa(tP.max()), gb(tP), tasa(tB.max()), gb(tB)])
     emax = max(float(np.max(q['TE'][aP:aP + H])), float(np.max(q['TE'][aB:aB + H])))
     ants = ', '.join(L['ant'].format(g=num(g, 1)) for g in sup['ganancias'])
-    SEC_L = (f'<h2{"" if SEC_H else " class=\"brk\""}>{L["s4"].format(n=4)}</h2><p>{L["s4p"].format(elev=num(sup["elev_min"]), hP=LP["h_enlace"], hB=LB["h_enlace"], h=H, dsn=LB["h_dsn"])}</p>'
+    brk = '' if SEC_H else ' class="brk"'  # sin barra invertida en el f-string: funciona desde Python 3.10
+    SEC_L = (f'<h2{brk}>{L["s4"].format(n=4)}</h2><p>{L["s4p"].format(elev=num(sup["elev_min"]), hP=LP["h_enlace"], hB=LB["h_enlace"], h=H, dsn=LB["h_dsn"])}</p>'
              f'<p>{L["t5"].format(n=n_tab, w=num(sup["w"]), m=num(sup["margen"]))}</p>{tabla(L["enc5"], filas5)}'
              f'<p class="cap">{L["t5cap"].format(tope=num(a.tope_mbps, 1 if a.tope_mbps % 1 else 0))}</p><p>{L["s4dec"].format(emax=num(math.ceil(emax)))}</p>'
              f'<p class="cap">{L["sup"].format(f=sup["f"], w=num(sup["w"]), perd=num(-sup["perd"], 1), ants=ants, apunt=num(-sup["apunt"], 1))}</p>')
@@ -406,7 +407,8 @@ def construir(a):
     E = {s: (energia(D.sites[s], aP, H, **ek), energia(D.sites[s], aB, H, **ek)) for s in IDS}
     eP, eB = E[P]
     def rec(e): return L['se_si'] if e['recarga'] else L['se_no' if e['falta_kwh'] < 0.5 * e['kwh'] * a.dod else 'se_no2'].format(f=num(e['falta_kwh'], 1))
-    pe = [L['se_plan'].format(kwh=num(eP['kwh'], 1), kg=num(eP['kg']), rec=rec(eP)), L['se_mej'].format(kwh=num(eB['kwh'], 1), kg=num(eB['kg']), rec=rec(eB))]
+    def lin(e, k, q): return L['se_cero'].format(q=L[q]) if e['kwh'] < 0.05 else L[k].format(kwh=num(e['kwh'], 1), kg=num(e['kg']), rec=rec(e))
+    pe = [lin(eP, 'se_plan', 'q_plan'), lin(eB, 'se_mej', 'q_mej')]
     if eP['sun'] < 5:
         pe.append(L['se_osc'].format(sun=num(eP['sun'])))
     if a.bateria_kwh:

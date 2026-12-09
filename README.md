@@ -10,7 +10,7 @@
 
 **Explainer video / Video explicativo:** [English voice, 3:28](videos/lsn_explicativo_en.mp4) · [voz en español, 3:38](videos/lsn_explicativo_es.mp4). Subtitles in English and Spanish; 3D scenes are illustrative and AI-assisted.
 
-**Site analysis for your mission / Análisis para su misión:** need Sun, Earth visibility and the best arrival date for your own site and dates? See [solariscore.com.co/en/lunar-analysis](https://solariscore.com.co/en/lunar-analysis) · [en español](https://solariscore.com.co/analisis-lunar).
+**Your own site report, free / Tu propio informe de sitio, gratis:** Sun, Earth, longest night, battery for the night and direct-to-Earth link for any south-pole point and date, on your own computer: [step-by-step guide](docs/OWN_REPORT.md) · [guía paso a paso](docs/INFORME_PROPIO.md). Custom analysis and workshops on request: [solariscore.com.co/en/lunar-analysis](https://solariscore.com.co/en/lunar-analysis) · [en español](https://solariscore.com.co/analisis-lunar).
 
 ## English
 
@@ -113,7 +113,7 @@ Nine points, outside the ranking and in a separate group. Each is one site publi
 
 ### Direct-to-Earth link calculator (outside the app)
 
-`src/enlace.py` is a standard link budget (free-space loss, received power, noise, Pt/No, Eb/No, margin and maximum data rate). `src/dsn.py` gives the Moon's elevation and distance from the three Deep Space Network complexes (Goldstone, Madrid, Canberra) with astropy's built-in ephemeris. They are used for the site reports offered at [solariscore.com.co/en/lunar-analysis](https://solariscore.com.co/en/lunar-analysis); the app itself does not use them.
+`src/enlace.py` is a standard link budget (free-space loss, received power, noise, Pt/No, Eb/No, margin and maximum data rate). `src/dsn.py` gives the Moon's elevation and distance from the three Deep Space Network complexes (Goldstone, Madrid, Canberra) with astropy's built-in ephemeris. They are used by the site report anyone can generate for free ([guide](docs/OWN_REPORT.md)); the app itself does not use them.
 
 - **Validated:** `tests/test_enlace.py` reproduces the X-band lander design table of JPL TDA Progress Report 42-127D (1996, appendix A) line by line, within 0.01 dB. For the orbiter table, power and noise match within 0.02 dB; 0.10 dB between Pt/No and Eb/No could not be attributed from the extracted table and is accepted and documented, not tuned away. `tests/test_dsn.py` compares the Moon seen from Goldstone on 7–8 August 2030 with JPL Horizons: under 0.001° in elevation and under 2 km in distance.
 - **Limits:** it is a design calculation, not an operations one. It does not model real DSN scheduling, diffraction at the terrain edge or a site-specific ground-bounce (multipath) model; multipath is given as a range. Link figures depend on stated assumptions (band, power, antennas, noise, coding).
@@ -239,7 +239,7 @@ Nueve puntos, fuera del ranking y en un grupo aparte. Cada uno es un sitio publi
 
 ### Calculadora de enlace directo a la Tierra (fuera de la app)
 
-`src/enlace.py` es un cálculo de enlace estándar (pérdida en el espacio, potencia recibida, ruido, Pt/No, Eb/No, margen y tasa máxima de datos). `src/dsn.py` da la elevación y la distancia de la Luna desde los tres complejos de la Red de Espacio Profundo (Goldstone, Madrid, Canberra) con la efeméride integrada de astropy. Se usan en los informes de sitio que se ofrecen en [solariscore.com.co/analisis-lunar](https://solariscore.com.co/analisis-lunar); la app no los usa.
+`src/enlace.py` es un cálculo de enlace estándar (pérdida en el espacio, potencia recibida, ruido, Pt/No, Eb/No, margen y tasa máxima de datos). `src/dsn.py` da la elevación y la distancia de la Luna desde los tres complejos de la Red de Espacio Profundo (Goldstone, Madrid, Canberra) con la efeméride integrada de astropy. Los usa el informe de sitio que cualquiera puede generar gratis ([guía](docs/INFORME_PROPIO.md)); la app no los usa.
 
 - **Validado:** `tests/test_enlace.py` reproduce línea por línea la tabla de diseño de un aterrizador en banda X del TDA Progress Report 42-127D de JPL (1996, apéndice A), con diferencia de 0,01 dB o menos. En la tabla del orbitador, potencia y ruido coinciden en 0,02 dB; quedan 0,10 dB entre Pt/No y Eb/No que la tabla extraída no permite atribuir, y se aceptan y documentan, sin ajustar nada para cerrarlos. `tests/test_dsn.py` compara la Luna vista desde Goldstone el 7 y 8 de agosto de 2030 con JPL Horizons: menos de 0,001° en elevación y menos de 2 km en distancia.
 - **Límites:** es un cálculo de diseño, no de operación. No modela la asignación real de horas de la DSN, la difracción en el borde del terreno ni un modelo de rebote en el suelo propio del sitio; el rebote se da como rango. Las cifras dependen de supuestos declarados (banda, potencia, antenas, ruido, codificación).

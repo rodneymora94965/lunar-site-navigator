@@ -14,10 +14,11 @@ Directorio: https://naif.jpl.nasa.gov/pub/naif/generic_kernels/
 - `lsk/naif0012.tls`, `spk/planets/de440s.bsp`, `pck/pck00011.tpc`
 - `fk/satellites/moon_de440_250416.tf`, `pck/moon_pa_de440_200625.bpc`
 
-Comprueba la subcarpeta en el directorio: estas rutas se escribieron sin poder abrirlo desde el entorno de trabajo.
+Rutas comprobadas el 9-dic-2026 en los listados de NAIF (enlaces completos y MD5 en `docs/INFORME_PROPIO.md`).
 
 ## Elevacion LOLA
-- `Site04_surf.tif` (5 m/pixel) y `LDEM_80S_80MPP_ADJ.TIF` (80 m/pixel): productos LOLA de LRO. Busca esos nombres en NASA PGDA (https://pgda.gsfc.nasa.gov/) o PDS Geosciences. Los archivos se descargaron en una sesion anterior y el proyecto no guardo su URL exacta; confirmala y anotala aqui antes de publicar.
+- `LDEM_80S_80MPP_ADJ.TIF` (80 m/pixel, 189 MB): `https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_80MPP_ADJ.TIF` (NASA PGDA, producto 90; Barker et al. 2023, PSJ 4, 183). Comprobado el 9-dic-2026; MD5 en `docs/INFORME_PROPIO.md`.
+- `Site04_surf.tif` (5 m/pixel, 40 980 806 bytes, MD5 `546714b0fd27057118682a505e9f9e11`): mapa del Site04 usado por la app publicada. El equivalente publico es `https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/Site04/Site04_final_adj_5mpp_surf.tif` (NASA PGDA, Barker et al. 2021), que el motor acepta con su nombre original; falta comprobar byte a byte que sean el mismo archivo.
 
 - `LDEM_60S_120MPP_ADJ.TIF` (120 m/pixel, 785 MB): `https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_60S_120MPP_ADJ.TIF`. Va en `luna_polo_sur/datos/`. Solo lo necesitan los sitios cuyos rayos de 200 km salen del mapa de 80 m, a mas de 104 km del polo; sin el, el calculo de esos sitios falla con un mensaje.
 
