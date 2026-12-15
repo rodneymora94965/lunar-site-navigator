@@ -1,6 +1,9 @@
 # Lunar Site Navigator
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24791254.svg)](https://doi.org/10.5281/zenodo.24791254)
+[![RNAAS](https://img.shields.io/badge/RNAAS-10.3847%2F2515--5172%2Faecc0d-blue)](https://doi.org/10.3847/2515-5172/aecc0d)
+
+**Published note / Nota publicada:** Rigg Mora, R. 2026, *Research Notes of the AAS*, 10, 373. https://doi.org/10.3847/2515-5172/aecc0d
 
 ![Illustrative lunar south-pole scene](renders/luna_portada_v5_sitio456.png)
 
@@ -263,6 +266,12 @@ bash scripts/make_all.sh    # regenera todo (requiere datos externos: scripts/ob
 Licencia MIT. Consulta [LICENSE](LICENSE). Créditos: **Solaris Core, Roney Rigg Mora**. Fuentes: `docs/SOURCES.md`.
 
 ## How to cite / Cómo citar
+
+Please cite the research note / Por favor cite la nota publicada:
+
+Rigg Mora, R. 2026, "Lunar Site Navigator: An Open Tool for Illumination and Earth Visibility at Lunar South-pole Sites, with Validation", *Research Notes of the AAS*, 10, 373. https://doi.org/10.3847/2515-5172/aecc0d
+
+And, for the software / Y, para el software:
 
 Rigg Mora, R. (2026). *Lunar Site Navigator* (v1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24791254
 

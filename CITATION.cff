@@ -21,3 +21,19 @@ keywords:
   - landing sites
   - LOLA
   - SPICE
+preferred-citation:
+  type: article
+  title: "Lunar Site Navigator: An Open Tool for Illumination and Earth Visibility at Lunar South-pole Sites, with Validation"
+  authors:
+    - family-names: "Rigg Mora"
+      given-names: "Roney"
+      affiliation: "Solaris Core, Cartago, Costa Rica"
+      orcid: "https://orcid.org/0009-0009-4912-3435"
+  journal: "Research Notes of the AAS"
+  volume: 10
+  issue: 12
+  start: 373
+  year: 2026
+  month: 12
+  doi: "10.3847/2515-5172/aecc0d"
+  url: "https://doi.org/10.3847/2515-5172/aecc0d"
