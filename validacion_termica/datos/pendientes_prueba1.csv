@@ -1,0 +1,13 @@
+punto,lat,lon,pendiente_deg,orientacion_deg,sol_pct,horizonte_max_deg,mapa_fino
+14,-89.97832,18.0767,7.51,317.5,37.04,6.86,Site04_surf.tif
+456,-89.69654,-120.8512,3.96,125.0,21.93,11.59,Site04_surf.tif;Site01_final_adj_5mpp_surf.tif
+PCB03,-83.563,-68.2009,0.82,35.5,48.08,5.9,
+HW02,-86.8076,-21.7194,3.03,271.4,36.01,4.25,Haworth_final_adj_5mpp_surf.tif
+MMA01,-85.9425,-0.94365,3.7,11.3,43.14,5.83,Site23_final_adj_5mpp_surf.tif
+MMP06,-84.5961,30.4525,1.0,187.6,14.34,5.83,
+MMO01,-85.416,31.8506,3.87,187.3,53.45,4.21,
+NR107,-85.1978,37.1774,4.48,186.9,33.63,4.85,Site06_final_adj_5mpp_surf.tif
+NR208,-83.9064,57.8114,1.56,282.0,31.19,7.28,DM2_final_adj_5mpp_surf.tif
+dGR203,-88.1408,-71.6955,0.88,193.0,43.14,7.72,SL2_final_adj_5mpp_surf.tif
+SP07,-87.1306,127.857,2.07,317.9,50.11,4.73,
+Shackleton_fondo,-89.67,129.78,0.71,215.8,0.0,23.59,
