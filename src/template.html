@@ -4,6 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lunar Site Navigator</title>
+<meta name="description" content="Compara sitios de aterrizaje del polo sur lunar: cuándo hay Sol para energía y línea de vista a la Tierra, con terreno LOLA y efemérides de la NASA.">
+<meta name="author" content="Roney Rigg Mora · Solaris Core">
+<link rel="canonical" href="https://lunar-site-navigator.rodneymora94965.workers.dev/">
+<meta name="theme-color" content="#080d15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Solaris Core">
+<meta property="og:title" content="Lunar Site Navigator · NASA Space Apps 2026">
+<meta property="og:description" content="¿Dónde aterrizar en el polo sur lunar? Sol para energía y línea de vista a la Tierra, sitio por sitio y fecha por fecha, con datos de la NASA.">
+<meta property="og:url" content="https://lunar-site-navigator.rodneymora94965.workers.dev/">
+<meta property="og:image" content="https://solariscore.com.co/images/og-lunar-site-navigator.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Módulo de aterrizaje ilustrativo en el polo sur lunar con la Tierra sobre el horizonte">
+<meta property="og:locale" content="es_LA">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lunar Site Navigator · NASA Space Apps 2026">
+<meta name="twitter:description" content="Sol para energía y línea de vista a la Tierra en el polo sur lunar, con terreno LOLA y efemérides SPICE.">
+<meta name="twitter:image" content="https://solariscore.com.co/images/og-lunar-site-navigator.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080d15'/%3E%3Ccircle cx='32' cy='34' r='18' fill='%23c9ced6'/%3E%3Ccircle cx='25' cy='29' r='4' fill='%239aa2ae'/%3E%3Ccircle cx='38' cy='40' r='5' fill='%239aa2ae'/%3E%3Ccircle cx='37' cy='26' r='2.5' fill='%239aa2ae'/%3E%3Ccircle cx='50' cy='13' r='5' fill='%23ffb347'/%3E%3Ccircle cx='13' cy='51' r='3.5' fill='%235cb2ff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://solariscore.com.co/images/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Lunar Site Navigator",
+  "url": "https://lunar-site-navigator.rodneymora94965.workers.dev/",
+  "description": "Herramienta educativa para comparar sitios de aterrizaje del polo sur lunar según disponibilidad de Sol y línea de vista a la Tierra, con terreno LOLA y efemérides SPICE DE440.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web",
+  "inLanguage": ["es", "en"],
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Roney Rigg Mora" },
+  "publisher": { "@type": "Organization", "name": "Solaris Core", "url": "https://solariscore.com.co/" }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -83,6 +119,9 @@ tr:last-child td{border-bottom:0}
 .gal figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .gal img,video{display:block;width:100%;height:auto}
 .gal figcaption{padding:10px 12px;font-size:13px;color:var(--muted)}
+.gal figure{position:relative}
+.gal figure:has(video)::before{left:auto !important;right:8px}
+.gal figure:not(:has(.hero-mark))::before{content:"Illustrative render \00b7  AI-assisted";position:absolute;top:8px;left:8px;z-index:2;pointer-events:none;background:rgba(0,0,0,.72);color:#ffd678;font:600 12px var(--fm);padding:3px 8px;border-radius:6px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
 .why .box p{margin:0;color:var(--muted)}
@@ -132,9 +171,9 @@ html,body{overflow-x:clip}
 <div class="wrap">
 <header>
   <div>
-    <p class="eyebrow" id="eyebrow"></p>
-    <h1 id="h1"></h1>
-    <p class="sub" id="sub"></p>
+    <p class="eyebrow" id="eyebrow">NASA Space Apps 2026 · Reto Lunar Landing Site Navigator</p>
+    <h1 id="h1">Navegador de Sitios Lunares</h1>
+    <p class="sub" id="sub">Compara sitios de aterrizaje del polo sur lunar y fechas: cuándo hay Sol para generar energía y cuándo hay línea de vista a la Tierra, con el horizonte calculado desde el terreno LOLA.</p>
   </div>
   <div class="tools">
     <button class="btn" id="lang" aria-label="Language / idioma">EN</button>
@@ -263,6 +302,10 @@ html,body{overflow-x:clip}
     <canvas class="delay" id="delay-cv" role="img"></canvas>
     <p class="hint" id="plan-best"></p>
   </div>
+  <div class="box cta" id="cta-box" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between">
+    <div style="flex:1 1 280px"><h3 id="cta-t" style="margin:0 0 4px"></h3><p class="hint" id="cta-p" style="margin:0"></p></div>
+    <a class="btn primary" id="cta-a" href="https://solariscore.com.co/analisis-lunar?utm_source=lunar-navigator&amp;utm_medium=referral&amp;utm_campaign=analisis#pedir" style="text-decoration:none;display:inline-flex;align-items:center"></a>
+  </div>
 </section>
 
 <section id="heat">
@@ -304,7 +347,10 @@ html,body{overflow-x:clip}
 </section>
 </main>
 
-<footer id="foot"></footer>
+<footer>
+  <p id="foot" style="margin:0 0 6px"></p>
+  <p style="margin:0"><a id="foot-link" href="https://solariscore.com.co/?utm_source=lunar-navigator&utm_medium=referral&utm_campaign=spaceapps2026" style="color:var(--sun-t);font-weight:600">Conoce MHD-INT, el simulador planetario de Solaris Core →</a></p>
+</footer>
 </div>
 
 <script>

@@ -26,6 +26,7 @@ Open `final.html`. It needs no server or data download. With a network it loads 
 - First screen answers whether there is Sun and line of sight at the chosen site and date, when that changes, and when the next window with both opens.
 - Window calendar: every arrival day of a year against missions of 1 to 28 days, colored by time with Sun, Earth or both. It uses the planner's own count; it gives no verdict on a date and leaves out temperature, dust and landing risks.
 - Compares up to 3 sites side by side on hourly data, 2026-11-01 to 2045-10-31.
+- Mean ground temperature (±10 K) for each listed site, from the open heat1d thermal model driven by this engine's illumination and checked against direct Diviner measurements at 11 points (mean within −7 to +9 K; that averaging was chosen after seeing the data). Daytime maxima are not shown; permanently shadowed sites get no figure. Details: [`validacion_termica/`](validacion_termica/).
 - Shows true Sun and Earth elevation, margin above terrain, visible solar disc and time to the next change.
 - Applies a minimum Earth elevation of 0°, 3° or 5°.
 - Estimates power with a simple model and visible assumptions.
@@ -111,7 +112,7 @@ Nine points, outside the ranking and in a separate group. Each is one site publi
 - IM-2 uses 80 m terrain and landed in a crater about 20 m wide that this terrain does not resolve.
 - Custom coordinates use a reduced DEM, tested at only 4 points (differences up to about 1 point). More than 104 km from the pole, the horizon of a custom site is still truncated outward, because that reduced DEM stops at 304 km; the app warns about it. Sites computed in advance use the full 200 km.
 - For IM-2, adding terrain beyond 304 km changed no figure: nearby terrain stays at least 2.3° above it. This is not a new validation of IM-2, since the PGDA maps stop at 85°S.
-- The power model excludes temperature, dust, batteries and wiring. It is not a mission design.
+- The power model excludes temperature, dust, batteries and wiring (the temperature row is informative and does not feed it). It is not a mission design.
 - Use it to compare sites, not to certify them.
 
 ### Direct-to-Earth link calculator (outside the app)
@@ -152,6 +153,7 @@ Abre `final.html`. No necesita servidor ni descargar datos. Con red carga fuente
 - La primera pantalla responde si hay Sol y línea de vista en el sitio y la fecha elegidos, cuándo cambia y cuándo abre la próxima ventana con ambos.
 - Calendario de ventanas: cada día de llegada de un año frente a misiones de 1 a 28 días, coloreado por el tiempo con Sol, Tierra o ambos. Usa la misma cuenta del planificador; no da un veredicto sobre una fecha y no incluye temperatura, polvo ni riesgos de aterrizaje.
 - Compara hasta 3 sitios lado a lado con datos horarios, del 2026-11-01 al 2045-10-31.
+- Temperatura media del suelo (±10 K) de cada sitio de la lista, con el modelo térmico abierto heat1d alimentado con la luz de este motor y comparada con mediciones directas de Diviner en 11 puntos (media dentro de −7 a +9 K; ese modo de promediar se eligió después de ver los datos). No se muestran las máximas de día; los sitios en sombra permanente no llevan cifra. Detalle: [`validacion_termica/`](validacion_termica/).
 - Muestra elevación real de Sol y Tierra, margen sobre el terreno, disco solar visible y tiempo hasta el próximo cambio.
 - Aplica una elevación mínima de la Tierra de 0°, 3° o 5°.
 - Estima potencia con un modelo simple y supuestos a la vista.
@@ -237,7 +239,7 @@ Nueve puntos, fuera del ranking y en un grupo aparte. Cada uno es un sitio publi
 - IM-2 usa terreno de 80 m y aterrizó en un cráter de unos 20 m que ese terreno no resuelve.
 - Las coordenadas propias usan un DEM reducido, probado en solo 4 puntos (diferencias de hasta cerca de 1 punto). A más de 104 km del polo, el horizonte de un sitio propio sigue truncado hacia afuera, porque ese DEM reducido llega a 304 km; la app lo avisa. Los sitios calculados de antemano usan los 200 km completos.
 - En IM-2, agregar terreno más allá de 304 km no cambió ninguna cifra: el terreno cercano queda al menos 2,3° por encima. No es una validación nueva de IM-2, porque los mapas de PGDA llegan hasta 85°S.
-- El modelo de potencia excluye temperatura, polvo, baterías y cableado. No es un diseño de misión.
+- El modelo de potencia excluye temperatura, polvo, baterías y cableado (la fila de temperatura es informativa y no lo alimenta). No es un diseño de misión.
 - Sirve para comparar sitios, no para certificarlos.
 
 ### Calculadora de enlace directo a la Tierra (fuera de la app)

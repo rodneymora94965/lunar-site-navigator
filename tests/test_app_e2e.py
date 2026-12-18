@@ -31,6 +31,10 @@ def opened(browser, url, **kw):
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(url)
     page.wait_for_selector("#app:not([hidden])", timeout=60000)
+    # Desde el 13-nov-2026 la app abre en ingles para todos. Las pruebas escritas en espanol
+    # (locale es-*) cambian a espanol con el boton de idioma, como lo haria una persona.
+    if str(kw.get("locale", "")).startswith("es") and page.evaluate("lang") == "en":
+        page.click("#lang")
     return page, errors
 
 

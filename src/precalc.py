@@ -170,6 +170,11 @@ def sub_point(V):
     return np.degrees(np.arcsin(V[:, 2] / r)), np.degrees(np.unwrap(np.arctan2(V[:, 1], V[:, 0]))), r
 
 
+# Capa de temperatura media (heat1d + Diviner, 17-dic-2026). Ver validacion_termica/ y auditoria/temperatura/.
+TF = ROOT / "auditoria" / "temperatura" / "capa_temperatura.csv"
+TEMP = {r["id"]: r for r in csv.DictReader(open(TF, encoding="utf-8"))} if TF.exists() else {}
+
+
 def stage_assemble():
     S, E = load_eph()
     slat, slon, sd = sub_point(S)
@@ -186,6 +191,9 @@ def stage_assemble():
         h = np.array(heat)
         s.update(z0=float(np.load(CACHE / f"z_{s['id']}.npy")[0]), hz=base64.b64encode(np.round(H * 100).astype("<i2").tobytes()).decode(), heat=heat,
                  rng=dict(sun=[float(h[:, 0].min()), float(h[:, 0].max())], earth=[float(h[:, 1].min()), float(h[:, 1].max())], both=[float(h[:, 2].min()), float(h[:, 2].max())], night=[float(h[:, 3].min()), float(h[:, 3].max())]))
+        t = TEMP.get(s["id"])
+        if t:
+            s["temp"] = {"m": None, "sh": True} if float(t["sol_pct"]) == 0 else {"m": round(float(t["T_media"])), "val": t["dif_vs_diviner"] != ""}
         out.append(s)
         rows.append(dict(id=s["id"], lat=s["lat"], lon=s["lon"], **{f"{k}_10y": round(v, 2) for k, v in s10.items()}, **{f"{k}_19y": round(v, 2) for k, v in s19.items()},
                          **{f"{k}_min": s["rng"][k][0] for k in s["rng"]}, **{f"{k}_max": s["rng"][k][1] for k in s["rng"]}))
